@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 .env
+.vscode/
+pipeline.log
 venv/
 .venv/
 data/

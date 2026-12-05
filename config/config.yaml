@@ -1,0 +1,5 @@
+api_url: https://api.open-meteo.com/v1/forecast
+cities:
+  - {name: Thane,  lat: 19.2183, lon: 72.9781}
+  - {name: Mumbai, lat: 19.0760, lon: 72.8777}
+  - {name: Pune,   lat: 18.5204, lon: 73.8567}
