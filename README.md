@@ -69,6 +69,11 @@ streamlit run dashboard/app.py
 
 To add a city, add a line to `config/config.yaml` with its name and coordinates.
 
+## Documentation
+
+- [Architecture](docs/architecture.md): data flow, design decisions and limitations
+- [Data dictionary](docs/data_dictionary.md): what each column in the database means
+
 ## Tech Stack
 
 Python, requests, pandas, PostgreSQL (psycopg), Streamlit, Open-Meteo API
