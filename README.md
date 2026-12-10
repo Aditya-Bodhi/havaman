@@ -2,6 +2,20 @@
 
 A weather data pipeline and dashboard. Havaman collects live weather data for Indian cities, stores the history in PostgreSQL, and displays it in a Streamlit dashboard.
 
+## Dashboard
+
+![Dashboard overview](docs/images/dashboard_overview.png)
+*Latest conditions and temperature trend for a selected city.*
+
+![City comparison](docs/images/dashboard_compare.png)
+*Compare several cities on one chart for a chosen measurement.*
+
+![Date range filter](docs/images/dashboard_calendar.png)
+*Filter the charts by date range.*
+
+![Latest readings](docs/images/dashboard_table.png)
+*The newest reading for every city.*
+
 ## Project Goals
 
 - Fetch weather data using the Open-Meteo API
