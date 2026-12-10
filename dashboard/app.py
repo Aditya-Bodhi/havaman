@@ -34,12 +34,38 @@ st.caption("Live weather for Indian cities")
 df = load_data()
 all_cities = sorted(df["city"].unique())
 
+# ---------- Sidebar: date range filter ----------
+st.sidebar.header("Filters")
+
+min_date = df["observed_at"].min().date()
+max_date = df["observed_at"].max().date()
+
+date_range = st.sidebar.date_input(
+    "Date range",
+    value=(min_date, max_date),
+    min_value=min_date,
+    max_value=max_date,
+)
+
+# While the user is still picking the second date, only one date is returned
+if len(date_range) == 2:
+    start_date, end_date = date_range
+else:
+    start_date = end_date = date_range[0]
+
+filtered = df[
+    (df["observed_at"].dt.date >= start_date)
+    & (df["observed_at"].dt.date <= end_date)
+]
+
+st.sidebar.caption(f"Showing {len(filtered)} of {len(df)} readings")
+
 # ---------- Single city view ----------
 st.header("City details")
 
 city = st.selectbox("Choose a city", all_cities)
-city_df = df[df["city"] == city]
-latest = city_df.iloc[-1]
+
+latest = df[df["city"] == city].iloc[-1]
 
 st.subheader(f"Latest in {city}")
 st.caption(f"Observed at {latest['observed_at']}")
@@ -51,7 +77,11 @@ col3.metric("Wind", f"{latest['wind_speed_kmh']} km/h")
 col4.metric("Rain", f"{latest['precipitation_mm']} mm")
 
 st.subheader("Temperature over time")
-st.line_chart(city_df.set_index("observed_at")["temperature_c"])
+city_range_df = filtered[filtered["city"] == city]
+if city_range_df.empty:
+    st.info("No readings for this city in the selected date range.")
+else:
+    st.line_chart(city_range_df.set_index("observed_at")["temperature_c"])
 
 # ---------- City comparison ----------
 st.header("Compare cities")
@@ -70,16 +100,19 @@ selected_cities = st.multiselect(
 )
 metric_label = st.selectbox("Measurement", list(metrics.keys()))
 
-if selected_cities:
-    compare_df = df[df["city"].isin(selected_cities)]
-    chart_data = compare_df.pivot(
-        index="observed_at",
-        columns="city",
-        values=metrics[metric_label],
-    )
-    st.line_chart(chart_data)
-else:
+if not selected_cities:
     st.info("Pick at least one city to see the chart.")
+else:
+    compare_df = filtered[filtered["city"].isin(selected_cities)]
+    if compare_df.empty:
+        st.info("No readings for these cities in the selected date range.")
+    else:
+        chart_data = compare_df.pivot(
+            index="observed_at",
+            columns="city",
+            values=metrics[metric_label],
+        )
+        st.line_chart(chart_data)
 
 # ---------- Latest readings table ----------
 st.header("Latest reading for every city")
