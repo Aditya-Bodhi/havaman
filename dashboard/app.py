@@ -32,6 +32,10 @@ st.title("🌤️ Havaman")
 st.caption("Live weather for Indian cities")
 
 df = load_data()
+
+latest_time = df["observed_at"].max()
+st.caption(f"Last updated: {latest_time:%d %b %Y, %H:%M} (India time)")
+
 all_cities = sorted(df["city"].unique())
 
 # ---------- Sidebar: date range filter ----------
