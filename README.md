@@ -88,6 +88,24 @@ To add a city, add a line to `config/config.yaml` with its name and coordinates.
 - [Architecture](docs/architecture.md): data flow, design decisions and limitations
 - [Data dictionary](docs/data_dictionary.md): what each column in the database means
 
+## Scheduling
+
+The pipeline is meant to run every hour. On Windows, create a Task Scheduler job that runs `run_pipeline.bat` (PowerShell):
+
+```
+schtasks /create /tn "Havaman Pipeline" /tr "C:\path\to\havaman\run_pipeline.bat" /sc hourly
+```
+
+The task only runs while the computer is on, awake and logged in, so there can be gaps in the history. Output is appended to `pipeline.log`.
+
+## Tests
+
+```
+pytest
+```
+
+The tests cover the fetch step (with a mocked API), the transformation logic, and the structure of `config/config.yaml`.
+
 ## Tech Stack
 
 Python, requests, pandas, PostgreSQL (psycopg), Streamlit, Open-Meteo API
