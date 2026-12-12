@@ -106,6 +106,14 @@ pytest
 
 The tests cover the fetch step (with a mocked API), the transformation logic, and the structure of `config/config.yaml`.
 
+## Future Improvements
+
+- Add more measurements (pressure, rain probability, UV index)
+- Add more cities, or let users add them from the dashboard
+- Test the loading step against a separate test database
+- Run the pipeline on a server or in Docker instead of a laptop, so there are no gaps in the history
+- Deploy the dashboard online with a hosted PostgreSQL database
+
 ## Tech Stack
 
 Python, requests, pandas, PostgreSQL (psycopg), Streamlit, Open-Meteo API
