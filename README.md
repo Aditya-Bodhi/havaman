@@ -27,7 +27,7 @@ A weather data pipeline and dashboard. Havaman collects live weather data for In
 ## How It Works
 
 1. **Fetch:** gets current weather for each configured city and saves raw JSON to `data/raw/`
-2. **Transform:** cleans the JSON into a tidy table
+2. **Transform:** cleans the JSON into a tidy table, removing duplicates and readings with impossible values (for example, humidity above 100%)
 3. **Store:** loads the data into PostgreSQL, skipping duplicate readings
 4. **Dashboard:** a Streamlit app shows the latest conditions and temperature trends
 
@@ -87,6 +87,8 @@ To add a city, add a line to `config/config.yaml` with its name and coordinates.
 
 - [Architecture](docs/architecture.md): data flow, design decisions and limitations
 - [Data dictionary](docs/data_dictionary.md): what each column in the database means
+- [Troubleshooting](docs/troubleshooting.md): problems hit while building the project and how they were fixed
+- [SQL queries](sql/analysis_queries.sql): example analysis queries (daily averages, latest readings, gaps in the data)
 
 ## Scheduling
 

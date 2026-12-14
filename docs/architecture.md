@@ -13,7 +13,7 @@ Open-Meteo API
 fetch_weather.py       saves one raw JSON file per city to data/raw/
       |
       v
-transform_weather.py   cleans the JSON into a table (data/processed/weather_clean.csv)
+transform_weather.py   cleans the JSON into a table, drop duplicates and impossible values
       |
       v
 load_data.py           inserts rows into PostgreSQL (weather_observations)
@@ -32,6 +32,7 @@ dashboard/app.py       reads from PostgreSQL and shows charts
 - **PostgreSQL for history:** the database keeps the full history, which is what makes trend charts possible.
 - **Secrets in `.env`:** database credentials are kept out of the code and out of git.
 - **Generated data is not committed:** `data/` is ignored, and `sample_data/` shows what the files look like.
+- **Data quality checks:** the transform step drops rows with missing values or readings outside sensible ranges (for example, humidity above 100%), so bad API data never reaches the database. The ranges are defined in `VALID_RANGES` in `transform_weather.py`.
 
 ## Limitations
 
