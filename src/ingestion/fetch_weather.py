@@ -1,9 +1,12 @@
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
 import yaml
+
+RETRIES = 3
 
 
 def fetch_city(api_url, city):
@@ -13,9 +16,19 @@ def fetch_city(api_url, city):
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation",
         "timezone": "Asia/Kolkata",
     }
-    response = requests.get(api_url, params=params, timeout=10)
-    response.raise_for_status()
-    return response.json()
+
+    for attempt in range(1, RETRIES + 1):
+        try:
+            response = requests.get(api_url, params=params, timeout=10)
+            response.raise_for_status()
+            return response.json()
+        except requests.exceptions.RequestException as error:
+            if attempt == RETRIES:
+                raise
+            wait = 2 ** attempt
+            print(f"{city['name']}: attempt {attempt} failed "
+                  f"({type(error).__name__}), retrying in {wait}s")
+            time.sleep(wait)
 
 
 def main():
@@ -34,7 +47,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
-    
