@@ -90,6 +90,17 @@ To add a city, add a line to `config/config.yaml` with its name and coordinates.
 - [Troubleshooting](docs/troubleshooting.md): problems hit while building the project and how they were fixed
 - [SQL queries](sql/analysis_queries.sql): example analysis queries (daily averages, latest readings, gaps in the data)
 
+## Docker
+
+The repo includes a `Dockerfile` and `.dockerignore` that package the project and run the test suite in a clean Linux environment:
+
+```
+docker build -t havaman .
+docker run --rm havaman
+```
+
+The image runs `pytest` only. The full pipeline still runs locally, because it needs a PostgreSQL database and a container cannot reach a database on the host through `localhost`. Running the whole pipeline in containers (with PostgreSQL in its own container, using Docker Compose) is listed under Future Improvements.
+
 ## Scheduling
 
 The pipeline is meant to run every hour. On Windows, create a Task Scheduler job that runs `run_pipeline.bat` (PowerShell):
