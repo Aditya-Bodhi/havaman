@@ -5,6 +5,9 @@
 - Added `docs/troubleshooting.md`, `sql/analysis_queries.sql` and `sql/schema.sql`
 - Added a LICENSE, a Future Improvements section and a Documentation section to the README
 - Pinned dependency versions in `requirements.txt`
+- Added retries with backoff to the API fetch step after a scheduled run failed with a read timeout
+- Added a `Dockerfile` and `.dockerignore` as a Docker practice exercise (the pipeline itself still runs locally)
+- Added a troubleshooting entry for the `ReadTimeout` failure
 
 ## Phase 3: Testing and sample data
 - Added pytest tests for the transform step, the fetch step (mocked API) and `config.yaml`
