@@ -48,3 +48,17 @@ SELECT COUNT(*) AS real_rows, MAX(id) AS highest_id FROM weather_observations;
 ## Streamlit asks for an email on first run
 
 Press Enter to skip. It is optional.
+
+## Scheduled run fails with `ReadTimeout`
+
+**Symptom:** `Get-ScheduledTaskInfo -TaskName "Havaman Pipeline"` shows `LastTaskResult : 1`, and the end of `pipeline.log` shows:
+
+```
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=10)
+```
+
+**Cause:** the Open-Meteo API did not answer within the 10-second timeout. This is usually a slow network or a briefly overloaded API, not a bug. Before the fix, one slow response stopped the whole run, so that hour's readings were lost.
+
+**Fix:** `fetch_city` in `src/ingestion/fetch_weather.py` now retries up to 3 times, waiting 2 seconds and then 4 seconds between attempts. If all attempts fail, the error is raised as before, so a real outage still shows up in the log. Retries appear in the log as lines like `Thane: attempt 1 failed (ReadTimeout), retrying in 2s`.
+
+**Note:** `pipeline.log` is only written by runs started through `run_pipeline.bat` (the scheduled task). Manual `python src/run_pipeline.py` runs print to the terminal and are not logged.
